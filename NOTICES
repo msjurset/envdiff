@@ -1,0 +1,9 @@
+Third-Party Notices
+===================
+
+envdiff is built exclusively using the Go standard library and has zero external
+third-party Go module dependencies.
+
+Runtime integrations (optional, invoked as external OS utilities when present
+and -no-tools is not set):
+- go, python3, node, npm, ruby, java, rustc, cargo, docker, kubectl, git, brew, uv, gh

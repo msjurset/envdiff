@@ -1,0 +1,90 @@
+.TH ENVDIFF 1 "December 2026" "envdiff 0.1.0" "User Commands"
+.SH NAME
+envdiff \- capture and diff shell environments, PATH order, and runtime versions
+.SH SYNOPSIS
+.B envdiff
+[\fIflags\fR]
+.B save
+[\fIname\fR]
+.br
+.B envdiff
+[\fIflags\fR]
+[\fIname\fR]
+.br
+.B envdiff
+[\fIflags\fR]
+\fIsnapA\fR \fIsnapB\fR
+.br
+.B envdiff
+[\fIflags\fR]
+.B show
+[\fIname\fR]
+.br
+.B envdiff
+[\fIflags\fR]
+.B list
+.br
+.B envdiff
+[\fIflags\fR]
+.B rm
+\fIname\fR
+.SH DESCRIPTION
+.B envdiff
+is a zero-dependency CLI that captures redacted snapshots of your shell
+environment, \fB$PATH\fR entry order, working directory, shell, and active
+developer runtime versions, then diffs two shells or saved snapshots using
+\fB+\fR (added), \fB-\fR (removed), and \fB~\fR (changed/reordered) markers.
+.SH SUBCOMMANDS
+.TP
+.B save \fR[\fIname\fR]
+Capture and save the current shell snapshot under \fIname\fR (default: \fBlast\fR).
+.TP
+.B \fR[\fIname\fR]
+Diff saved snapshot \fIname\fR (default: \fBlast\fR) against the current live shell.
+.TP
+.B \fIsnapA\fR \fIsnapB\fR
+Diff two saved snapshots (\fIsnapA\fR as baseline, \fIsnapB\fR as target).
+.TP
+.B show \fR[\fIname\fR]
+Display the current live snapshot, or saved snapshot \fIname\fR if specified.
+.TP
+.B list
+List all saved snapshots sorted by creation time with their working directories
+and counts.
+.TP
+.B rm \fIname\fR
+Delete a saved snapshot.
+.SH OPTIONS
+.TP
+.B \-json
+Output structured JSON.
+.TP
+.B \-no\-tools
+Skip runtime and CLI tool version probes for faster environment and \fB$PATH\fR diffs.
+.TP
+.B \-completion \fIshell\fR
+Print shell completion script for \fBzsh\fR or \fBbash\fR.
+.TP
+.B \-version
+Print version information and exit.
+.TP
+.B \-h\fR, \fB\-help
+Display usage information and exit.
+.SH SECRET REDACTION
+Any environment variable whose upper-cased name contains \fBKEY\fR, \fBSECRET\fR,
+\fBTOKEN\fR, \fBPASS\fR, \fBAUTH\fR, \fBCRED\fR, \fBPRIVATE\fR, \fBCOOKIE\fR,
+\fBSESSION\fR, \fBJWT\fR, \fBBEARER\fR, \fBAPI\fR, \fBCERT\fR, \fBSALT\fR, or
+\fBSIGN\fR is never stored in plaintext. Its value is replaced with
+\fB<redacted:\fIsha256[:8]\fB>\fR so secrets are never written to disk while
+changes between two shells are still detected.
+.SH FILES
+Snapshots are stored as \fI<name>.json\fR with \fB0600\fR permissions inside
+\fI$XDG_CACHE_HOME/envdiff\fR (Linux) or \fI~/Library/Caches/envdiff\fR (macOS).
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+When set to any non-empty value, disables ANSI color output.
+.SH AUTHOR
+Mark Sjurseth
+.SH LICENSE
+MIT
